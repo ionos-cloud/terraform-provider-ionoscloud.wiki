@@ -1,0 +1,38 @@
+This page is meant to provide a guideline for creating a new service within the **IONOS Cloud Terraform Provider**, a guideline in sync with decisions took inside the SDKs & Tooling Team regarding this product. New proposals are always welcomed in order to improve our provider! 
+
+### Step 1 - creating the new package (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/services/dbaas))
+If the new service is requiring another IONOS SDK beside [sdk-go](github.com/ionos-cloud/sdk-go) (e.q. [sdk-go-dbaas-postgres](github.com/ionos-cloud/sdk-go-dbaas-postgres)), a new package should be created inside the [**services** folder](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/services) containing methods for the corresponding resources as follows:
+- [ ] **client** setup 
+- [ ] all the **CRUD operations** 
+- [ ] **getters** and **setters** of Schema Data 
+- [ ] any other methods needed for performing actions using the new client
+
+### Step 2 - client initialization 
+- [ ] the client must be initialized in [provider.go](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/provider.go)
+
+### Step 3 - creating the resource (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/resource_dbaas_pgsql_cluster.go))
+Note that not all API resources must have a terraform resource, since some of them may be just read-only. When a resource is created, a new file, named appropriately, should be added in the [ionoscloud package](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud) making sure the following steps are completed:
+- [ ] the Resource Schema must be as complete as possible including the `type`, `description` and `validations` provided in the swagger
+- [ ] note that when an resource has a field that is optional and also has a default value, **both optional and computed parameters** should be set on true
+- [ ] a `CustomizeDiff` function should be added for the immutable fields
+- [ ] `CreateContext`, `ReadContext`, `UpdateContext`, `eleteContext` and Importer methods must be added
+- [ ] the request time should be logged for each request
+- [ ] where needed wait for the request/state 
+
+### Step 4 - creating the data source (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/data_source_dbaas_pgsql_cluster.go))
+When a data source is created, a new file, named appropriately, should be added in the [ionoscloud package](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud) making sure the following steps are completed:
+Data sources usually have as arguments id and name properties, but additional ones may be needed according to the specific needs.
+- [ ] the Data Source Schema should include all the Resource fields along with any additional fields needed (e.q. read-only properties) 
+- [ ] when it comes to the `name` argument, another property should exist in the Schema, called `partial-match` , that specifies whether partial matching is allowed or not when using the `name` argument
+- [ ] usually **partial matching** can be done by using the **filters** provided by the SDK, but when they don't exist it should be implemented in the provider
+- [ ] when it comes to the `name` argument the search must be **case insensitive**
+- [ ] appropriate logging messages should be added for knowing which filters were used
+
+### Step 5 - testing 
+
+### Step 6 - writing the documentation
+
+### Additional steps 
+- [ ] variables should be created instead of writing large peaces of code in one line
+- [ ] constants provided in the corresponding files [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/constants.go) and [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/utils/constants.go) should be used or if needed, new ones should be created 
+- [ ] corresponding methods for **logApiRequestTime**, **httpNotFound**, **waitForRequest**, **waitForState** should be used (WIP)
