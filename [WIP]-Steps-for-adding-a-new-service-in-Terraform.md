@@ -1,4 +1,4 @@
-This page is meant to provide a guideline for creating a new service within the **IONOS Cloud Terraform Provider**, a guideline in sync with decisions took inside the SDKs & Tooling Team regarding this product. New proposals are always welcomed in order to improve our provider! 
+This page is meant to provide a guideline for creating a new service within the **IONOS Cloud Terraform Provider**, a guideline in sync with decisions took inside the SDKs & Tooling Team regarding this product. **New proposals are always welcomed in order to improve our provider!** 
 
 ### Step 1 - creating the new package (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/services/dbaas))
 If the new service is requiring another IONOS SDK beside [sdk-go](github.com/ionos-cloud/sdk-go) (e.q. [sdk-go-dbaas-postgres](github.com/ionos-cloud/sdk-go-dbaas-postgres)), a new package should be created inside the [**services** folder](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/services) containing methods for the corresponding resources as follows:
@@ -28,8 +28,8 @@ When a data source is created, a new file, named appropriately, should be added 
 
 Steps for creating a data source:
 - [ ] the Data Source Schema should include all the Resource fields along with any additional fields needed (e.q. read-only properties) 
-- [ ] when it comes to the `name` argument, another property should exist in the Schema, called `partial-match` , that specifies whether partial matching is allowed or not when using the `name` argument
-- [ ] usually **partial matching** can be done by using the **filters** provided by the SDK, but when they don't exist it should be implemented in the provider
+- [ ] when it comes to the `name` argument, `partial-match` property should also exist in the Schema, being the property that specifies whether partial matching is allowed or not when using the `name` argument
+- [ ] usually **partial matching** can be done by using the **filters** provided by the SDK, but when they don't exist the functionality should be implemented in the provider
 - [ ] when it comes to the `name` argument the search must be **case insensitive**
 - [ ] appropriate logging messages should be added for knowing which filters were used
 
