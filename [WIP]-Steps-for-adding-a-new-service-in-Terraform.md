@@ -22,6 +22,7 @@ Note that not all API resources must have a terraform resource, since some of th
 ### Step 4 - creating the data source (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/data_source_dbaas_pgsql_cluster.go))
 When a data source is created, a new file, named appropriately, should be added in the [ionoscloud package](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud). Data sources usually have as arguments id and name properties, but additional ones may be needed according to the specific needs. 
 > :exclamation: the data source should correspond with the resource named similarly, meaning that if through a resource a single object is created, so should the data source behave. If a data source returning a list of objects is needed, the name of the data source must include plural (e.q. [data_source_server.go](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/data_source_server.go) vs [data_source_servers.go](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/data_source_servers.go))
+
 Steps for creating a data source:
 - [ ] the Data Source Schema should include all the Resource fields along with any additional fields needed (e.q. read-only properties) 
 - [ ] when it comes to the `name` argument, another property should exist in the Schema, called `partial-match` , that specifies whether partial matching is allowed or not when using the `name` argument
