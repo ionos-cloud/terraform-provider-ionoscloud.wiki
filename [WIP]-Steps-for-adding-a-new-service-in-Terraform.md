@@ -7,8 +7,10 @@ If the new service is requiring another IONOS SDK beside [sdk-go](github.com/ion
 - [ ] **getters** and **setters** of Schema Data 
 - [ ] any other methods needed for performing actions using the new client
 
+
 ### Step 2 - client initialization 
 - [ ] the client must be initialized in [provider.go](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/provider.go)
+
 
 ### Step 3 - creating the resource (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/resource_dbaas_pgsql_cluster.go))
 Note that not all API resources must have a terraform resource, since some of them may be just read-only. When a resource is created, a new file, named appropriately, should be added in the [ionoscloud package](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud). Steps for creating a resource:
@@ -18,6 +20,7 @@ Note that not all API resources must have a terraform resource, since some of th
 - [ ] `CreateContext`, `ReadContext`, `UpdateContext`, `eleteContext` and Importer methods must be added
 - [ ] the request time should be logged for each request
 - [ ] where needed wait for the request/state 
+
 
 ### Step 4 - creating the data source (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/data_source_dbaas_pgsql_cluster.go))
 When a data source is created, a new file, named appropriately, should be added in the [ionoscloud package](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud). Data sources usually have as arguments id and name properties, but additional ones may be needed according to the specific needs. 
@@ -30,9 +33,12 @@ Steps for creating a data source:
 - [ ] when it comes to the `name` argument the search must be **case insensitive**
 - [ ] appropriate logging messages should be added for knowing which filters were used
 
+
 ### Step 5 - testing 
 
+
 ### Step 6 - writing the documentation
+
 
 ### Additional steps 
 - [ ] variables should be created instead of writing large peaces of code in one line
