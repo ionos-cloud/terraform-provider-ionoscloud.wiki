@@ -34,7 +34,7 @@ Steps for creating a data source:
 - [ ] appropriate logging messages should be added for knowing which filters were used
 
 
-### Step 5 - testing (e.q. )
+### Step 5 - testing (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/resource_dbaas_pgsql_cluster_test.go))
 For testing, all test steps for a resource, including testing data sources and resources, should be in the same test, in order to reduce test duration as much as possible.  Make sure all these use cases are covered:
 - [ ] resource is created with all available properties
 - [ ] all updatable properties are updated correctly
@@ -43,7 +43,7 @@ For testing, all test steps for a resource, including testing data sources and r
 - [ ] expect error when data source is returning no result 
 - [ ] expect error when data source is returning multiple results (where creating an additional resource doesn't take too much time - e.q. k8s)
 
-### Step 6 - writing the documentation (e.q.)
+### Step 6 - writing the documentation (e.q. [data source](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/docs/resources/application_loadbalancer.md) & [resource](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/docs/resources))
 - [ ] all examples should work with just a copy paste (except when sensitive information is requried) 
 - [ ] for resources type, whether it is required or not and description must be specified
 - [ ] for data sources all available arguments should be specified, along with how they work 
