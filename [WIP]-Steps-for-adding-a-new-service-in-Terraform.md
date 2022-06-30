@@ -34,14 +34,14 @@ Steps for creating a data source:
 - [ ] appropriate logging messages should be added for knowing which filters were used
 
 
-### Step 5 - testing (e.q. 
+### Step 5 - testing (e.q. )
 For testing, all test steps for a resource, including testing data sources and resources, should be in the same test, in order to reduce test duration as much as possible.  Make sure all these use cases are covered:
 - [ ] resource is created with all available properties
 - [ ] all updatable properties are updated correctly
 - [ ] optional properties can be emptied (including lists) 
 - [ ] data source using each of the available arguments is behaving correctly 
 - [ ] expect error when data source is returning no result 
-- [ ] expect error when data source is returning multiple results 
+- [ ] expect error when data source is returning multiple results (where creating an additional resource doesn't take too much time - e.q. k8s)
 
 ### Step 6 - writing the documentation (e.q.)
 - [ ] all examples should work with just a copy paste (except when sensitive information is requried) 
