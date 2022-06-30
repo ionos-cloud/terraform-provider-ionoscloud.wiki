@@ -17,13 +17,13 @@ Note that not all API resources must have a terraform resource, since some of th
 - [ ] the Resource Schema must be as complete as possible including the `type`, `description` and `validations` provided in the swagger
 - [ ] note that when an resource has a field that is optional and also has a default value, **both optional and computed parameters** should be set on true
 - [ ] a `CustomizeDiff` function should be added for the immutable fields
-- [ ] `CreateContext`, `ReadContext`, `UpdateContext`, `eleteContext` and Importer methods must be added
+- [ ] `CreateContext`, `ReadContext`, `UpdateContext`, `DeleteContext` and Importer methods must be added
 - [ ] the request time should be logged for each request
 - [ ] where needed wait for the request/state 
 
 
 ### Step 4 - creating the data source (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/data_source_dbaas_pgsql_cluster.go))
-When a data source is created, a new file, named appropriately, should be added in the [ionoscloud package](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud). Data sources usually have as arguments id and name properties, but additional ones may be needed according to the specific needs. 
+When a data source is created, a new file, named appropriately, should be added in the [ionoscloud package](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud). Data sources usually have as arguments id and name properties, but additional ones may be added according to the specific needs. 
 > :exclamation: the data source should correspond with the resource named similarly, meaning that if through a resource a single object is created, so should the data source behave. If a data source returning a list of objects is needed, the name of the data source must include plural (e.q. [data_source_server.go](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/data_source_server.go) vs [data_source_servers.go](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/data_source_servers.go))
 
 Steps for creating a data source:
@@ -45,11 +45,11 @@ For testing, all test steps for a resource, including testing data sources and r
 
 ### Step 6 - writing the documentation (e.q. [data source](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/docs/resources/application_loadbalancer.md) & [resource](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/docs/resources))
 - [ ] all examples should work with just a copy paste (except when sensitive information is requried) 
-- [ ] for resources type, whether it is required or not and description must be specified
+- [ ] for resources, type, whether it is required or not and description must be specified
 - [ ] for data sources all available arguments should be specified, along with how they work 
 - [ ] for data sources description for all returned attributes but be specified
 
-### Additional steps 
+### Best practices
 - [ ] variables should be created instead of writing large peaces of code in one line
 - [ ] constants provided in the corresponding files [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/constants.go) and [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/utils/constants.go) should be used or if needed, new ones should be created 
 - [ ] corresponding methods for **logApiRequestTime**, **httpNotFound**, **waitForRequest**, **waitForState** should be used (WIP)
