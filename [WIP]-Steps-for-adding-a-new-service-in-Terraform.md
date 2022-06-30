@@ -1,5 +1,7 @@
 This page is meant to provide a guideline for creating a new service within the **IONOS Cloud Terraform Provider**, a guideline in sync with decisions took inside the SDKs & Tooling Team regarding this product. **New proposals are always welcomed in order to improve our provider!** 
 
+***
+
 ### Step 1 - creating the new package (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/services/dbaas))
 If the new service is requiring another IONOS SDK beside [sdk-go](github.com/ionos-cloud/sdk-go) (e.q. [sdk-go-dbaas-postgres](github.com/ionos-cloud/sdk-go-dbaas-postgres)), a new package should be created inside the [**services** folder](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/services) containing methods for the corresponding resources as follows:
 - [ ] **client** setup 
