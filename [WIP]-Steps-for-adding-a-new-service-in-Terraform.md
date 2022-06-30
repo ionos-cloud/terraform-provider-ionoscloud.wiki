@@ -34,11 +34,20 @@ Steps for creating a data source:
 - [ ] appropriate logging messages should be added for knowing which filters were used
 
 
-### Step 5 - testing 
+### Step 5 - testing (e.q. 
+For testing, all test steps for a resource, including testing data sources and resources, should be in the same test, in order to reduce test duration as much as possible.  Make sure all these use cases are covered:
+- [ ] resource is created with all available properties
+- [ ] all updatable properties are updated correctly
+- [ ] optional properties can be emptied (including lists) 
+- [ ] data source using each of the available arguments is behaving correctly 
+- [ ] expect error when data source is returning no result 
+- [ ] expect error when data source is returning multiple results 
 
-
-### Step 6 - writing the documentation
-
+### Step 6 - writing the documentation (e.q.)
+- [ ] all examples should work with just a copy paste (except when sensitive information is requried) 
+- [ ] for resources type, whether it is required or not and description must be specified
+- [ ] for data sources all available arguments should be specified, along with how they work 
+- [ ] for data sources description for all returned attributes but be specified
 
 ### Additional steps 
 - [ ] variables should be created instead of writing large peaces of code in one line
