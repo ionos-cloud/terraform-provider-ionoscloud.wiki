@@ -8,9 +8,12 @@ If the new service is requiring another IONOS SDK beside [sdk-go](github.com/ion
 - [ ] any other methods needed for performing actions using the new client
 
 
+***
+
 ### Step 2 - client initialization 
 - [ ] the client must be initialized in [provider.go](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/provider.go)
 
+***
 
 ### Step 3 - creating the resource (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/resource_dbaas_pgsql_cluster.go))
 Note that not all API resources must have a terraform resource, since some of them may be just read-only. When a resource is created, a new file, named appropriately, should be added in the [ionoscloud package](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud). Steps for creating a resource:
@@ -21,6 +24,7 @@ Note that not all API resources must have a terraform resource, since some of th
 - [ ] the request time should be logged for each request
 - [ ] where needed wait for the request/state 
 
+***
 
 ### Step 4 - creating the data source (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/data_source_dbaas_pgsql_cluster.go))
 When a data source is created, a new file, named appropriately, should be added in the [ionoscloud package](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud). Data sources usually have as arguments id and name properties, but additional ones may be added according to the specific needs. 
@@ -33,6 +37,7 @@ Steps for creating a data source:
 - [ ] when it comes to the `name` argument the search must be **case insensitive**
 - [ ] appropriate logging messages should be added for knowing which filters were used
 
+***
 
 ### Step 5 - testing (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/resource_dbaas_pgsql_cluster_test.go))
 For testing, all test steps for a resource, including testing data sources and resources, should be in the same test, in order to reduce test duration as much as possible.  Make sure all these use cases are covered:
@@ -43,11 +48,15 @@ For testing, all test steps for a resource, including testing data sources and r
 - [ ] expect error when data source is returning no result 
 - [ ] expect error when data source is returning multiple results (where creating an additional resource doesn't take too much time - e.q. k8s)
 
+***
+
 ### Step 6 - writing the documentation (e.q. [data source](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/docs/resources/application_loadbalancer.md) & [resource](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/docs/resources))
 - [ ] all examples should work with just a copy paste (except when sensitive information is requried) 
 - [ ] for resources, type, whether it is required or not and description must be specified
 - [ ] for data sources all available arguments should be specified, along with how they work 
 - [ ] for data sources description for all returned attributes but be specified
+
+***
 
 ### Best practices
 - [ ] variables should be created instead of writing large peaces of code in one line
