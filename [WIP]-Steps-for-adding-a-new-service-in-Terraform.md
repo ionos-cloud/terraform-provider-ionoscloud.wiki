@@ -1,8 +1,9 @@
-This page is meant to provide a guideline for creating a new service within the **IONOS Cloud Terraform Provider**, a guideline in sync with decisions took inside the SDKs & Tooling Team regarding this product. **New proposals are always welcomed in order to improve our provider!** 
+This page is meant to provide a guideline for creating a new service within the **IONOS Cloud Terraform Provider**, a guideline in sync with decisions took inside the SDKs & Tooling Team regarding this product. 
+:1st_place_medal: **New proposals are always welcomed in order to improve our provider!** 
 
 ***
 
-### Step 1 - creating the new package (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/services/dbaas))
+### Step 1 - creating a new package (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/services/dbaas))
 If the new service is requiring another IONOS SDK beside [sdk-go](github.com/ionos-cloud/sdk-go) (e.q. [sdk-go-dbaas-postgres](github.com/ionos-cloud/sdk-go-dbaas-postgres)), a new package should be created inside the [**services** folder](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/services) containing methods for the corresponding resources as follows:
 - [ ] **client** setup 
 - [ ] all the **CRUD operations** 
@@ -20,7 +21,7 @@ If the new service is requiring another IONOS SDK beside [sdk-go](github.com/ion
 ### Step 3 - creating the resource (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/resource_dbaas_pgsql_cluster.go))
 Note that not all API resources must have a terraform resource, since some of them may be just read-only. When a resource is created, a new file, named appropriately, should be added in the [ionoscloud package](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud). Steps for creating a resource:
 - [ ] the Resource Schema must be as complete as possible including the `type`, `description` and `validations` provided in the swagger
-- [ ] note that when an resource has a field that is optional and also has a default value, **both optional and computed parameters** should be set on true
+- [ ] note that when a resource has a field that is optional and also has a default value, **both optional and computed parameters** should be set on true
 - [ ] a `CustomizeDiff` function should be added for the immutable fields
 - [ ] `CreateContext`, `ReadContext`, `UpdateContext`, `DeleteContext` and Importer methods must be added
 - [ ] the request time should be logged for each request
@@ -46,7 +47,7 @@ For testing, all test steps for a resource, including testing data sources and r
 - [ ] resource is created with all available properties
 - [ ] all updatable properties are updated correctly
 - [ ] optional properties can be emptied (including lists) 
-- [ ] data source using each of the available arguments is behaving correctly 
+- [ ] data source using each of the available arguments is behaving correctly, together with combinations of them
 - [ ] expect error when data source is returning no result 
 - [ ] expect error when data source is returning multiple results (where creating an additional resource doesn't take too much time - e.q. k8s)
 
@@ -54,7 +55,7 @@ For testing, all test steps for a resource, including testing data sources and r
 
 ### Step 6 - writing the documentation (e.q. [data source](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/docs/resources/application_loadbalancer.md) & [resource](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/docs/resources))
 - [ ] all examples should work with just a copy paste (except when sensitive information is requried) 
-- [ ] for resources, type, whether it is required or not and description must be specified
+- [ ] for resources, the following must be specified: type, whether it is required or not and description 
 - [ ] for data sources all available arguments should be specified, along with how they work 
 - [ ] for data sources description for all returned attributes but be specified
 
@@ -62,5 +63,7 @@ For testing, all test steps for a resource, including testing data sources and r
 
 ### Best practices
 - [ ] variables should be created instead of writing large peaces of code in one line
+- [ ] appropriate naming conventions should be used
+- [ ] don’t use lengthy functions. Ideally, a single function should carry out a single task
 - [ ] constants provided in the corresponding files [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/constants.go) and [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/utils/constants.go) should be used or if needed, new ones should be created 
 - [ ] corresponding methods for **logApiRequestTime**, **httpNotFound**, **waitForRequest**, **waitForState** should be used (WIP)
