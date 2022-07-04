@@ -58,7 +58,7 @@ For testing, all test steps for a resource, including testing data sources and r
 - [ ] for resources, the following must be specified: type, whether it is required or not and description 
 - [ ] for data sources all available arguments should be specified, along with how they work 
 - [ ] for data sources description for all returned attributes but be specified
-
+- [ ] if more complex examples are needed, with specific use cases, they should be added under the [examples folder](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/examples), creating a folder for that use case along with a README.md that explains the use case (e.q. [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/tree/master/examples/ip_failover))
 ***
 
 ### Best practices
