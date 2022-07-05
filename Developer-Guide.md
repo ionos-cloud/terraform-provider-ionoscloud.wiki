@@ -67,3 +67,5 @@ For testing, all test steps for a resource, including testing data sources and r
 - [ ] don’t use lengthy functions. Ideally, a single function should carry out a single task
 - [ ] constants provided in the corresponding files [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/ionoscloud/constants.go) and [here](https://github.com/ionos-cloud/terraform-provider-ionoscloud/blob/master/utils/constants.go) should be used or if needed, new ones should be created 
 - [ ] corresponding methods for **logApiRequestTime**, **httpNotFound**, **waitForRequest**, **waitForState** should be used (WIP)
+
+### Releasing
