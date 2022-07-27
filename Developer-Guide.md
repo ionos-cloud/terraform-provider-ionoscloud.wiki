@@ -70,16 +70,16 @@ For testing, all test steps for a resource, including testing data sources and r
 ***
 
 ## Releasing
-1. **Update documentation**
+- [ ] **Update documentation**
 Check all the newly added resources, arguments and compartments are added in docs, along with all the updated in the CHANGELOG.md
-2. **Run all tests**
+- [ ] **Run all tests**
 Make sure you run all tests either [locally](https://github.com/ionos-cloud/terraform-provider-ionoscloud#how-to-run-tests-locally) or by running the [github actions for testing](https://github.com/ionos-cloud/terraform-provider-ionoscloud/actions/workflows/test.yml).
-3. **Update** [CHANGELOG.md](http://changelog.md/)
-4. **Merge to master**
-5. **Release**
+- [ ] **Update** [CHANGELOG.md](http://changelog.md/)
+- [ ] **Merge to master**
+- [ ] **Release**
 ```bash
 git tag vX.Y.Z
 git push --tags
 ```
-6. **Check release workflow** [https://github.com/ionos-cloud/terraform-provider-ionoscloud/actions/workflows/release.yml](https://github.com/ionos-cloud/terraform-provider-ionoscloud/actions/workflows/release.yml)
-7. **Check release reached** [https://registry.terraform.io/providers/ionos-cloud/ionoscloud/latest](https://registry.terraform.io/providers/ionos-cloud/ionoscloud/latest)
+- [ ] **Check release workflow** [https://github.com/ionos-cloud/terraform-provider-ionoscloud/actions/workflows/release.yml](https://github.com/ionos-cloud/terraform-provider-ionoscloud/actions/workflows/release.yml)
+- [ ] **Check release reached** [https://registry.terraform.io/providers/ionos-cloud/ionoscloud/latest](https://registry.terraform.io/providers/ionos-cloud/ionoscloud/latest)
