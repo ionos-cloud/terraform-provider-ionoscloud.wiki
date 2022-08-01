@@ -50,6 +50,7 @@ For testing, all test steps for a resource, including testing data sources and r
 - [ ] data source using each of the available arguments is behaving correctly, together with combinations of them
 - [ ] expect error when data source is returning no result 
 - [ ] expect error when data source is returning multiple results (where creating an additional resource doesn't take too much time - e.q. k8s)
+- [ ] add build tags for each test file, containing the service name, and update the README.md test guideline, along with the test workflow, to include the new test tags
 
 ***
 
